@@ -1,10 +1,9 @@
-// lib/screens/home_screen.dart
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/transaction_provider.dart';
 import '../widgets/transaction_list.dart';
-import '../utils/num_formatters.dart';
 import 'add_transaction_screen.dart';
+import '../utils/num_formatters.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -12,8 +11,12 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tp = context.watch<TransactionProvider>();
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Keuangan Saya'), centerTitle: true),
+      appBar: AppBar(
+        title: const Text('Manajemen Keuangan'),
+        centerTitle: true,
+      ),
       body: Column(
         children: [
           Card(
@@ -22,31 +25,31 @@ class HomeScreen extends StatelessWidget {
             elevation: 4,
             child: Padding(
               padding: const EdgeInsets.all(16),
-              child: Column(children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text('Total Pemasukan'),
-                    Text(formatCurrency(tp.totalIncome), style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.green)),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text('Total Pengeluaran'),
-                    Text(formatCurrency(tp.totalExpense), style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.red)),
-                  ],
-                ),
-                const Divider(height: 20),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text('Saldo'),
-                    Text(formatCurrency(tp.balance), style: TextStyle(fontWeight: FontWeight.bold, color: tp.balance >= 0 ? Colors.blue.shade700 : Colors.red.shade700)),
-                  ],
-                ),
-              ]),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      const Text('Total Pemasukan', style: TextStyle(fontSize: 12)),
+                      const SizedBox(height: 6),
+                      Text('Rp ${currencyFormatter.format(tp.totalIncome)}', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.green)),
+                    ]),
+                  ),
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      const Text('Total Pengeluaran', style: TextStyle(fontSize: 12)),
+                      const SizedBox(height: 6),
+                      Text('Rp ${currencyFormatter.format(tp.totalExpense)}', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.red)),
+                    ]),
+                  ),
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+                      const Text('Saldo', style: TextStyle(fontSize: 12)),
+                      const SizedBox(height: 6),
+                      Text('Rp ${currencyFormatter.format(tp.balance)}', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: tp.balance >= 0 ? Colors.blue.shade700 : Colors.red.shade700)),
+                    ]),
+                  ),
+                ],
+              ),
             ),
           ),
           const Expanded(child: TransactionList()),

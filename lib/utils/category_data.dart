@@ -9,13 +9,13 @@ class Category {
 
 class CategoryData {
   static final Map<String, Category> _map = {
-    // ✅ Pemasukan
+    // Income
     'Gaji': Category('Gaji', Icons.payments, Colors.blue),
     'Bonus': Category('Bonus', Icons.card_giftcard, Colors.indigo),
     'Penjualan': Category('Penjualan', Icons.storefront, Colors.green),
     'Investasi': Category('Investasi', Icons.show_chart, Colors.teal),
 
-    // ✅ Pengeluaran
+    // Expense
     'Makanan': Category('Makanan', Icons.fastfood, Colors.orange),
     'Minuman': Category('Minuman', Icons.local_cafe, Colors.brown),
     'Transport': Category('Transport', Icons.directions_car, Colors.blueGrey),
@@ -34,9 +34,8 @@ class CategoryData {
   static List<String> incomeCategories() =>
       ['Gaji', 'Bonus', 'Penjualan', 'Investasi'];
 
-  static List<String> expenseCategories() => _map.keys
-      .where((k) => !incomeCategories().contains(k))
-      .toList();
+  static List<String> expenseCategories() =>
+      _map.keys.where((k) => !incomeCategories().contains(k)).toList();
 
   static Category get(String key) => _map[key] ?? _map['Lainnya']!;
 }

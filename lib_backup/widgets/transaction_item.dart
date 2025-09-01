@@ -19,7 +19,8 @@ class TransactionItem extends StatelessWidget {
       margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
       child: ListTile(
         leading: CircleAvatar(
-          backgroundColor: cat.color.withOpacity(0.2),
+          // ignore: deprecated_member_use
+          backgroundColor: cat.color.withValues(alpha: 0.2),
           child: Icon(cat.icon, color: cat.color),
         ),
         title: Text(tx.title, style: const TextStyle(fontWeight: FontWeight.bold)),
